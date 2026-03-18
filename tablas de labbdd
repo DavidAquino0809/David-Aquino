@@ -1,0 +1,58 @@
+drop database if exist tienda;
+create database tienda;
+use tienda;
+
+create table provincias(id_provincia int primary key auto_increment,
+ nombre_provincia varchar(50) not null);
+
+create table ciudades(id_ciudad int primary key auto_increment, nombre_ciudad varchar(100) not null, id_provincia int, 
+foreign key (id_provincia) references provincias(id_provincia)
+);
+
+create table clientes(id_cliente int primary key auto_increment, nombre_cliente varchar(50) not null, apellido_cliente varchar(50) not null,
+telefono varchar(100) not null, email varchar(100) not null, direccion varchar(50) not null, id_ciudad int,
+foreign key(id_ciudad) references ciudades(id_ciudad)
+);
+
+create table compras(id_compra int primary key auto_increment, fecha_compra date not null, total decimal(10,2), id_cliente int,
+foreign key (id_cliente) references clientes(id_cliente)
+);
+
+create table productos(id_compra int primary key auto_increment, nombre_producto varchar(100) not null, precio_producto decimal (10,2) not null);
+
+insert into provincias (nombre_provincia) value
+("Buenos Aires"),
+("Misiones"),
+("Jujuy"),
+("Cordoba"),
+("Mendoza");
+
+insert into ciudades (nombre_ciudad, id_provincia) value
+("La plata", 1),
+("Posadas", 2),
+("queque", 3),
+("Cordoba", 4),
+("Mendoza", 5);
+
+insert into clientes (nombre_cliente, apellido_cliente, telefono, email, direccion, id_ciudad) value
+("Nicolas", "maduro", "12312312313424", "nicolasm@gmail", "lope de vega 123", 3 ),
+("David", "aquino", "6767676767667", "david@gmail", "lope de vega 670", 1 ),
+("agustin", "ferreira", "12345678910", "alonso@gmail", "lope de vega 444", 2 ),
+("danilo", "de greeff", "781238972349", "danilo@gmail", "lope de vega 54", 4 ),
+("Santino", "lerman", "7777777777777", "judio@gmail", "judio 23", 5 );
+
+insert into compras (fecha_compra, total, id_cliente) value
+("08-03-2026",12000.00, 1),
+("01-01-2026",14112.67, 2),
+("01-30-2026",20676, 3),
+("01-26-2026",10000.00, 4),
+("01-10-2026",9567.12, 5);
+
+insert into producto (nombre_producto, precio_producto) value
+("auriculares", 3500.00),
+("mouse", 2000.00),
+("hojas", 5000.00),
+("lapiceras", 1000.00),
+("fundas", 4000.00);
+
+
